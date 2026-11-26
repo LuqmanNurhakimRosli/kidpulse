@@ -1,7 +1,14 @@
 import { expect, test } from '@playwright/test'
 import { openAt } from './helpers'
 
-const paths = ['/', '/teacher', '/teacher/children', '/teacher/children/c02', '/teacher/attendance', '/teacher/incidents', '/kiosk']
+const paths = [
+  '/', '/kiosk',
+  '/teacher', '/teacher/children', '/teacher/children/c02', '/teacher/attendance', '/teacher/achievements', '/teacher/incidents',
+  '/admin', '/admin/children', '/admin/registrations', '/admin/registrations/reg-sample-1', '/admin/attendance',
+  '/admin/billing', '/admin/achievements', '/admin/settings', '/admin/receipts/inv-fee-c01', '/admin/certificates/ach-sample-1',
+  '/parent', '/parent/attendance', '/parent/payments', '/parent/achievements', '/parent/profile', '/parent/register',
+  '/parent/notifications', '/parent/receipts/inv-fee-c01', '/parent/certificates/ach-sample-1',
+]
 
 for (const width of [390, 768, 1280])
   for (const path of paths)
@@ -9,6 +16,8 @@ for (const width of [390, 768, 1280])
       const problems: string[] = []
       page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') problems.push(m.text()) })
       page.on('pageerror', (e) => problems.push(e.message))
+      // The prototype must work offline: nothing may be requested from another host.
+      page.on('request', (r) => { if (!/^(http:\/\/localhost:3100|data:|blob:)/.test(r.url())) problems.push(r.url()) })
       await page.setViewportSize({ width, height: 900 })
       await openAt(page, path)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()

@@ -16,7 +16,7 @@ const time = (iso: string | null | undefined) => (iso ? formatTime(new Date(iso)
 
 export function AttendanceTable({ firstColumn, rows }: { firstColumn: string; rows: AttendanceRow[] }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border bg-card shadow-card">
+    <div className="relative overflow-x-auto rounded-2xl border bg-card shadow-card">
       <table className="w-full min-w-[34rem] text-left text-sm">
         <thead className="border-b bg-muted/60">
           <tr>

@@ -1,12 +1,12 @@
-import type { SampleDocument } from '@/lib/domain/registration'
+import { maskId, type SampleDocument } from '@/lib/domain/registration'
 import { formatLongDate, fromDateKey } from '@/lib/domain/time'
 
 /** An obviously invented page for the demo. It copies no real certificate. */
-export function SampleDocumentView({ document }: { document: SampleDocument }) {
+export function SampleDocumentView({ document, showNumber = false }: { document: SampleDocument; showNumber?: boolean }) {
   const { childName, mykid, dateOfBirth, guardianName } = document.printed
   const rows = [
     ['Child', childName],
-    ['Demo number', mykid],
+    ['Demo number', showNumber ? mykid : maskId(mykid)],
     ['Born', formatLongDate(fromDateKey(dateOfBirth))],
     ['Parent or guardian', guardianName],
   ]

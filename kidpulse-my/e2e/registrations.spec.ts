@@ -8,6 +8,7 @@ test('reviews a registration beside its document and approves it', async ({ page
   const fields = page.getByRole('region', { name: 'Submitted details' })
   await expect(fields).toContainText('••••••-••-0002')
   await expect(fields).not.toContainText('220608-00-0002')
+  await expect(page.getByRole('region', { name: 'Document' })).not.toContainText('220608-00-0002')
   await fields.getByRole('button', { name: 'Show number' }).click()
   await expect(fields).toContainText('220608-00-0002')
   await expect(fields).toContainText('Parent changed the read value')

@@ -46,7 +46,7 @@ export default function AdminChildrenPage() {
       {matches.length === 0 ? (
         <EmptyState>No children match this search.</EmptyState>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border bg-card shadow-card">
+        <div className="relative overflow-x-auto rounded-2xl border bg-card shadow-card">
           <table className="w-full min-w-[40rem] text-left text-sm">
             <thead className="border-b bg-muted/60">
               <tr>

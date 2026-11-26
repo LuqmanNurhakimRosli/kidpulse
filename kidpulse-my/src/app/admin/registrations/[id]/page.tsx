@@ -71,7 +71,7 @@ export default function RegistrationReviewPage() {
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <section aria-label="Document" className="space-y-3">
           <h2 className="text-lg font-bold">Document</h2>
-          {document ? <SampleDocumentView document={document} /> : <p>This sample document is not available.</p>}
+          {document ? <SampleDocumentView document={document} showNumber={revealed} /> : <p>This sample document is not available.</p>}
         </section>
 
         <section aria-label="Submitted details" className="space-y-3">

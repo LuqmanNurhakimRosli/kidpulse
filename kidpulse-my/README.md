@@ -1,8 +1,12 @@
 # KidPulse MY (prototype)
 
-A clickable childcare management prototype for TASKA and TADIKA centres. **Everything is simulated**: there is no backend, login, camera, payment gateway or document reading. All names and numbers are fictional and are saved only in the browser.
+A clickable childcare management prototype for TASKA and TADIKA centres, with an admin portal, a teacher portal, a parent portal and an attendance kiosk.
+
+**Everything is simulated.** There is no backend, login, camera, payment gateway or document reading. All names and numbers are fictional and are saved only in the browser. Screens are not access-controlled: switching role is one click, on purpose.
 
 ## Run it
+
+Built and tested with Node 24.
 
 ```bash
 npm install
@@ -10,13 +14,28 @@ npm run build
 npm start
 ```
 
-Open <http://localhost:3100>.
+Open <http://localhost:3100>. The app needs no internet connection once built (the build downloads the font).
 
-For development use `npm run dev`. Checks: `npm test`, `npm run lint`, `npm run e2e` (first time: `npx playwright install chromium`; it builds and starts the app, so stop `npm start` before running it).
+## Checks
 
-## 60-second demo
+| Command | What it does |
+|---|---|
+| `npm test` | Rules: attendance, overtime, billing, registration, storage |
+| `npm run lint` | Code style |
+| `npm run e2e` | Browser tests; also saves screenshots to `../docs/screenshots` |
+| `npm run mockups` | Front, angled, side, top and rear device views to `../docs/mockups` |
 
-1. Press **Reset demo data** in the top bar.
-2. **Demo as Teacher**: check in Sofia.
-3. Set **Simulated time** to **18:40**.
-4. Open **Kiosk**, choose **Check Out**, pick Aiman: the screen shows RM 10.00 overtime.
+First time only: `npx playwright install chromium`. Browser tests build and start the app themselves, so stop `npm start` first.
+
+## For the presentation
+
+See [`../docs/demo-script.md`](../docs/demo-script.md).
+
+## Where things are
+
+| Folder | Contents |
+|---|---|
+| `src/lib/domain` | All rules, with tests. Change behaviour here. |
+| `src/lib/store` | Sample data and browser storage |
+| `src/app` | One folder per portal |
+| `src/components` | Shared screens and controls |

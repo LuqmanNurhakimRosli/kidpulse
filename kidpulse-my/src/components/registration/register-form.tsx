@@ -51,7 +51,7 @@ function DetailsForm({ document, classrooms, replace }: { document: SampleDocume
 
   return (
     <div className="space-y-6">
-      <SampleDocumentView document={document} />
+      <SampleDocumentView document={document} showNumber />
       <form onSubmit={submit} noValidate className="space-y-4 rounded-2xl border bg-card p-5 shadow-card">
         <h2 className="text-lg font-bold">Check the details</h2>
         {errors.documentId && <p role="alert" className="font-semibold text-destructive">{errors.documentId}</p>}

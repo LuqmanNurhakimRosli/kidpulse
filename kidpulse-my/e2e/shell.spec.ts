@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { openAt } from './helpers'
 
 test('demo login reaches every interface', async ({ page }) => {
-  for (const [link, heading] of [['Demo as Teacher', 'My Classroom'], ['Demo as Centre Admin', 'Admin Portal'],
+  for (const [link, heading] of [['Demo as Teacher', 'My Classroom'], ['Demo as Centre Admin', 'Overview'],
     ['Demo as Parent', 'Parent Portal'], ['Open Attendance Kiosk', 'Attendance Kiosk']]) {
     await openAt(page, '/')
     await page.getByRole('link', { name: link }).click()
