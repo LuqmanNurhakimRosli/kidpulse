@@ -10,13 +10,16 @@ export interface Store {
   reset(): void
 }
 
-const LISTS = ['classrooms', 'children', 'attendance', 'incidents', 'seededDates'] as const
+const LISTS = [
+  'classrooms', 'children', 'attendance', 'incidents', 'invoices', 'registrations', 'achievements',
+  'announcements', 'parentChildIds', 'seededDates',
+] as const
 
 function parse(raw: string | null): AppState | null {
   if (raw === null) return null
   try {
     const value = JSON.parse(raw)
-    const valid = value?.version === 1 && value.centre && LISTS.every((key) => Array.isArray(value[key]))
+    const valid = value?.version === 2 && value.centre && LISTS.every((key) => Array.isArray(value[key]))
     return valid ? (value as AppState) : null
   } catch {
     return null

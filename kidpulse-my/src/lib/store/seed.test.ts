@@ -13,6 +13,13 @@ describe('sample data', () => {
     expect(countByStatus(s, ids(s, 'sunflowers'), '2026-11-26')).toEqual({ checked_in: 5, scheduled: 2, checked_out: 0, absent: 1 })
     expect(getHistory(s, 'c02')).toHaveLength(3)
   })
+  it('seeds money owed, including one earlier late pick-up for the demo parent', () => {
+    const s = createSeed(now)
+    expect(s.parentChildIds).toEqual(['c02', 'c01'])
+    expect(s.invoices.filter((i) => i.childId === 'c02').map((i) => [i.category, i.status, i.lines[0].amountSen]))
+      .toEqual([['monthly_fee', 'unpaid', 45000], ['overtime', 'unpaid', 1000]])
+    expect(s.registrations.map((r) => r.status)).toEqual(['pending', 'pending'])
+  })
   it('never seeds a time in the future', () => {
     const early = new Date(2026, 10, 26, 6, 0)
     for (const r of createSeed(early).attendance)

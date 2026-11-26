@@ -37,7 +37,7 @@ function announce(message: string, change: AttendanceSuccess) {
       onClick: () => {
         const before = store.getSnapshot()
         store.update((s) => undoAttendance(s, change))
-        if (store.getSnapshot() === before) toast.error('This record has changed since, so nothing was undone.')
+        if (store.getSnapshot() === before) toast.error('This record has changed or its late fee is being paid, so nothing was undone.')
       },
     },
   })

@@ -1,3 +1,4 @@
+import { isChargeSettled, syncOvertimeCharge } from './billing'
 import { calculateOvertime } from './overtime'
 import { toDateKey } from './time'
 import type { AppState, AttendanceRecord, AttendanceStatus, Child } from './types'
@@ -23,21 +24,23 @@ export function getStatus(state: AppState, childId: string, date: string): Atten
   return statusOf(getRecord(state, childId, date))
 }
 
-/** Puts a child's record for a day back to `previous` (used by Undo). */
+/** Puts a child's record for a day back to `previous`. Late fees follow the record. */
 export function restoreRecord(
   state: AppState, childId: string, date: string, previous: AttendanceRecord | undefined,
 ): AppState {
   const others = state.attendance.filter((r) => r.childId !== childId || r.date !== date)
-  return { ...state, attendance: previous ? [...others, previous] : others }
+  const attendance = previous ? [...others, previous] : others
+  return syncOvertimeCharge({ ...state, attendance }, childId, date)
 }
 
-/** Reverses one action, unless the record has changed again since (another tab, the kiosk). */
+/** Reverses one action, unless the record has changed since or its late fee is already being paid. */
 export function undoAttendance(
   state: AppState, change: { record: AttendanceRecord; previous: AttendanceRecord | undefined },
 ): AppState {
   const { childId, date } = change.record
   const current = getRecord(state, childId, date)
   if (JSON.stringify(current) !== JSON.stringify(change.record)) return state
+  if (change.record.overtimeFeeSen && isChargeSettled(state, childId, date)) return state
   return restoreRecord(state, childId, date, change.previous)
 }
 

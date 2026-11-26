@@ -32,6 +32,10 @@ export function greeting(d: Date): string {
   return hours < 19 ? 'Good afternoon' : 'Good evening'
 }
 
+export function formatMonth(d: Date): string {
+  return `${MONTHS[d.getMonth()]} ${d.getFullYear()}`
+}
+
 export function formatLongDate(d: Date): string {
   return `${WEEKDAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`
 }
