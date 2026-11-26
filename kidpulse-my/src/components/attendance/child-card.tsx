@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { ChildAvatar } from '@/components/child-avatar'
 import { StatusBadge } from '@/components/status-badge'
 import { Button } from '@/components/ui/button'
@@ -34,7 +35,9 @@ export function ChildCard({ child, status, record, onCheckIn, onCheckOut, onAbse
           <ChildAvatar childId={child.id} size={52} />
         </span>
         <div className="min-w-0 space-y-1">
-          <h3 className="truncate text-base font-bold">{child.name}</h3>
+          <h3 className="truncate text-base font-bold">
+            <Link href={`/teacher/children/${child.id}`} className="inline-flex min-h-6 items-center hover:text-primary hover:underline">{child.name}</Link>
+          </h3>
           <StatusBadge status={status} />
         </div>
       </div>

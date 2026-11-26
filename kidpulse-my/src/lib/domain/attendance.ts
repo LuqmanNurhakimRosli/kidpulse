@@ -1,6 +1,6 @@
 import { calculateOvertime } from './overtime'
 import { toDateKey } from './time'
-import type { AppState, AttendanceRecord, AttendanceStatus } from './types'
+import type { AppState, AttendanceRecord, AttendanceStatus, Child } from './types'
 
 export type AttendanceError =
   | 'unknown_child' | 'already_checked_in' | 'already_checked_out' | 'already_absent' | 'not_checked_in' | 'before_check_in'
@@ -93,6 +93,23 @@ export function countByStatus(state: AppState, childIds: string[], date: string)
 /** One child's records, newest first. */
 export function getHistory(state: AppState, childId: string): AttendanceRecord[] {
   return state.attendance.filter((r) => r.childId === childId).sort((a, b) => b.date.localeCompare(a.date))
+}
+
+export interface DayRow {
+  child: Child
+  status: AttendanceStatus | 'no_record'
+  record: AttendanceRecord | undefined
+}
+
+/** A classroom on one day. Only today can be "scheduled": other days either have a record or do not. */
+export function getDayRows(state: AppState, classroomId: string, date: string, today: string): DayRow[] {
+  return state.children
+    .filter((c) => c.classroomId === classroomId)
+    .map((child) => {
+      const record = getRecord(state, child.id, date)
+      const status = record || date === today ? statusOf(record) : 'no_record'
+      return { child, status, record }
+    })
 }
 
 const ERROR_MESSAGES: Record<AttendanceError, (name: string) => string> = {
