@@ -107,6 +107,15 @@
   }
 }
 
+@keyframes scan {
+  from { transform: translateY(0); }
+  to { transform: translateY(8.5rem); }
+}
+
+.scan-line {
+  animation: scan 1.6s ease-in-out infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

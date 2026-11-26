@@ -1,13 +1,16 @@
 'use client'
 
+import { ScanLine } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { ChildCard } from '@/components/attendance/child-card'
 import {
   ConfirmAttendanceDialog, type AttendanceMode, type AttendanceSuccess,
 } from '@/components/attendance/confirm-attendance-dialog'
+import { QrScanDialog } from '@/components/attendance/qr-scan-dialog'
 import { PageLoading } from '@/components/page-loading'
 import { PresenceStrip, STATUS_ORDER } from '@/components/presence-strip'
+import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useAppState } from '@/hooks/use-app-state'
@@ -44,6 +47,8 @@ export default function TeacherPage() {
   const now = useNow()
   const [filter, setFilter] = useState<Filter>('all')
   const [pending, setPending] = useState<{ childId: string; mode: AttendanceMode } | null>(null)
+
+  const [scanMode, setScanMode] = useState<AttendanceMode | null>(null)
 
   if (!state || !now) return <PageLoading />
 
@@ -88,6 +93,10 @@ export default function TeacherPage() {
           ))}
         </dl>
         <PresenceStrip counts={counts} />
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Button size="lg" onClick={() => setScanMode('in')}><ScanLine aria-hidden /> Scan check-in</Button>
+          <Button size="lg" variant="secondary" onClick={() => setScanMode('out')}><ScanLine aria-hidden /> Scan check-out</Button>
+        </div>
       </section>
 
       <Tabs value={filter} onValueChange={(value) => setFilter(value as Filter)}>
@@ -119,6 +128,12 @@ export default function TeacherPage() {
         </TabsContent>
       </Tabs>
 
+      <QrScanDialog
+        open={scanMode !== null}
+        mode={scanMode ?? 'in'}
+        onClose={() => setScanMode(null)}
+        onScan={(childId) => setPending({ childId, mode: scanMode ?? 'in' })}
+      />
       <ConfirmAttendanceDialog
         childId={pending?.childId ?? null}
         mode={pending?.mode ?? 'in'}
