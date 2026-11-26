@@ -165,7 +165,7 @@ export function createSeed(now: Date): AppState {
     announcements: sampleAnnouncements(now),
     parentChildIds: [...DEMO_PARENT_CHILDREN],
     activeChildId: DEMO_PARENT_CHILDREN[0],
-    notificationsReadAt: null,
+    notificationsReadAt: daysBefore(now, 1, 12).toISOString(),
     seededDates: [...new Set([...attendance.map((r) => r.date), toDateKey(now)])],
     activeClassroomId: 'bluebirds',
     clockOverride: null,

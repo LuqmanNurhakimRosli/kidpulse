@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calculateOvertime, describeOvertime } from './overtime'
+import { calculateOvertime, describeOvertime, pickupNotice } from './overtime'
 
 const rules = { closingTime: '18:00', graceMinutes: 15, blockMinutes: 15, ratePerBlockSen: 500 }
 const at = (h: number, m: number, s = 0) => new Date(2026, 10, 26, h, m, s)
@@ -19,4 +19,14 @@ describe('overtime', () => {
     expect(describeOvertime(calculateOvertime(at(18, 40), rules), rules))
       .toBe('40 min after 6:00 PM, 15 min grace: 2 × RM 5.00 = RM 10.00')
   })
+})
+
+describe('pick-up notice', () => {
+  it.each([
+    [12, 0, null], [17, 44, null],
+    [17, 45, 'The centre closes at 6:00 PM'], [18, 0, 'The centre closes at 6:00 PM'],
+    [18, 10, 'Closing time has passed'], [18, 40, 'Late fee so far RM 10.00'],
+  ])('at %i:%i', (h, m, title) => expect(pickupNotice(at(h, m), rules)?.title ?? null).toBe(title))
+  it('says when the grace period ends', () =>
+    expect(pickupNotice(at(18, 10), rules)?.detail).toBe('Pick up by 6:15 PM to avoid a late fee.'))
 })
