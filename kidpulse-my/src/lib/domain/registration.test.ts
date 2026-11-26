@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { maskId, reviewRegistration, SAMPLE_DOCUMENTS, submitRegistration, type RegistrationInput } from './registration'
+import { availableSamples, maskId, reviewRegistration, SAMPLE_DOCUMENTS, submitRegistration, type RegistrationInput } from './registration'
 import { makeState } from './test-fixtures'
 
 const now = new Date(2026, 10, 26, 10, 0)
@@ -69,6 +69,14 @@ describe('registration', () => {
   it('refuses a second open registration for the same MyKid number', () => {
     const r = submitRegistration(submitted().state, input, now)
     expect(r.ok === false && r.errors.mykid).toBe('This child already has a registration')
+  })
+  it('offers a parent only documents with no open registration', () => {
+    expect(availableSamples(makeState()).map((d) => d.id)).toEqual(['sample-a', 'sample-b', 'sample-c'])
+    const a = submitted()
+    expect(availableSamples(a.state).map((d) => d.id)).toEqual(['sample-b', 'sample-c'])
+    const b = reviewRegistration(a.state, a.registration.id, 'rejected', 'Wrong child', now)
+    if (!b.ok) throw new Error(b.error)
+    expect(availableSamples(b.state)).toHaveLength(3)
   })
   it('masks all but the last four digits', () => expect(maskId('210905-00-0004')).toBe('••••••-••-0004'))
 })

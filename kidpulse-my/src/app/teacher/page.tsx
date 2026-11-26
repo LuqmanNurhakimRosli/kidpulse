@@ -116,6 +116,7 @@ export default function TeacherPage() {
       <QrScanDialog
         open={scanMode !== null}
         mode={scanMode ?? 'in'}
+        classroomId={state.activeClassroomId}
         onClose={() => setScanMode(null)}
         onScan={(childId) => setPending({ childId, mode: scanMode ?? 'in' })}
       />

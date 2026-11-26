@@ -22,9 +22,11 @@ interface Props {
   mode: AttendanceMode
   onClose: () => void
   onDone: (result: AttendanceSuccess, child: Child) => void
+  /** Larger controls for the shared tablet. */
+  kiosk?: boolean
 }
 
-function ConfirmBody({ child, mode, onClose, onDone }: Omit<Props, 'childId'> & { child: Child }) {
+function ConfirmBody({ child, mode, kiosk, onClose, onDone }: Omit<Props, 'childId'> & { child: Child }) {
   const state = useAppState()
   const now = useNow()
   const [error, setError] = useState<string | null>(null)
@@ -59,19 +61,19 @@ function ConfirmBody({ child, mode, onClose, onDone }: Omit<Props, 'childId'> & 
         <p role="alert" className="rounded-xl bg-destructive-soft p-3 text-center text-sm font-semibold text-destructive">{error}</p>
       )}
       <DialogFooter>
-        <Button variant="outline" onClick={onClose}>Cancel</Button>
-        <Button disabled={busy} onClick={confirm}>Confirm {verb}</Button>
+        <Button variant="outline" className={kiosk ? 'h-16 text-lg' : ''} onClick={onClose}>Cancel</Button>
+        <Button className={kiosk ? 'h-16 text-lg' : ''} disabled={busy} onClick={confirm}>Confirm {verb}</Button>
       </DialogFooter>
     </>
   )
 }
 
-export function ConfirmAttendanceDialog({ childId, mode, onClose, onDone }: Props) {
+export function ConfirmAttendanceDialog({ childId, ...props }: Props) {
   const child = useAppState()?.children.find((c) => c.id === childId)
   return (
-    <Dialog open={Boolean(child)} onOpenChange={(open) => { if (!open) onClose() }}>
-      <DialogContent>
-        {child && <ConfirmBody key={`${child.id}-${mode}`} child={child} mode={mode} onClose={onClose} onDone={onDone} />}
+    <Dialog open={Boolean(child)} onOpenChange={(open) => { if (!open) props.onClose() }}>
+      <DialogContent showCloseButton={!props.kiosk}>
+        {child && <ConfirmBody key={`${child.id}-${props.mode}`} child={child} {...props} />}
       </DialogContent>
     </Dialog>
   )

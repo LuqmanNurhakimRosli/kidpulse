@@ -33,7 +33,10 @@ export function AchievementManager({ state, childList, awardedBy, certificateBas
     if (!result.ok) return setErrors(result.errors)
     setErrors({})
     setForm(empty)
-    toast.success('Achievement saved. The parent can see it now.')
+    const child = result.state.children.find((c) => c.id === result.achievement.childId)
+    toast.success(child && result.state.parentChildIds.includes(child.id)
+      ? `Achievement saved. ${child.name}'s parent can see it in the parent portal.`
+      : 'Achievement saved')
   }
 
   return (

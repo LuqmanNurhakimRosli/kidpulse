@@ -4,7 +4,7 @@ import { SimpleSelect } from '@/components/simple-select'
 import type { AppState } from '@/lib/domain/types'
 import { store } from '@/lib/store/browser-store'
 
-/** Picks the classroom the teacher screens and the kiosk show. */
+/** Picks the classroom the teacher screens show. */
 export function ClassroomSelect({ state }: { state: AppState }) {
   return (
     <SimpleSelect

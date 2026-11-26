@@ -3,6 +3,8 @@ import { openAt } from './helpers'
 
 test('a registration goes from sample document to an enrolled child', async ({ page }) => {
   await openAt(page, '/parent/register')
+  // Documents already in the centre's queue are not offered again.
+  await expect(page.getByRole('radio')).toHaveCount(1)
   await page.getByLabel('Sample A: Idris').check()
   await page.getByRole('button', { name: 'Read document' }).click()
   await expect(page.getByText('58% sure. Please check.')).toBeVisible()

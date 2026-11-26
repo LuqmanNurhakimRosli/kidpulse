@@ -53,7 +53,7 @@ export default function RegistrationReviewPage() {
     const result = store.transact((s) => reviewRegistration(s, registration.id, decision, note, resolveNow(new Date(), s.clockOverride)))
     if (!result.ok) return setError(result.error)
     setError(null)
-    toast.success(`Decision sent to ${registration.details.guardianName}`)
+    toast.success('Decision saved')
   }
 
   const display = (key: keyof RegistrationDetails, value: string) => {

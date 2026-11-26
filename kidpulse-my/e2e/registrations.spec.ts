@@ -14,6 +14,7 @@ test('reviews a registration beside its document and approves it', async ({ page
   await expect(fields).toContainText('Parent changed the read value')
   await page.getByRole('button', { name: 'Approve' }).click()
   await expect(page.getByText('Approved', { exact: true })).toBeVisible()
+  await expect(page.getByText('Decision saved', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Approve' })).toHaveCount(0)
   await openAt(page, '/admin')
   await expect(page.getByTestId('stat-present')).toContainText('of 21 enrolled')

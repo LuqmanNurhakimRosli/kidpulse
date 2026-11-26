@@ -34,6 +34,8 @@ export default function KioskPage() {
   const [screen, setScreen] = useState<Screen>({ name: 'home' })
   const [pending, setPending] = useState<string | null>(null)
   const [scanning, setScanning] = useState(false)
+  // The kiosk's own choice: a teacher switching classroom must not change the front desk.
+  const [roomId, setRoomId] = useState<string | null>(null)
 
   const goHome = () => {
     setScreen({ name: 'home' })
@@ -60,8 +62,8 @@ export default function KioskPage() {
     }
   }, [screen])
 
-  const room = state?.classrooms.find((c) => c.id === state.activeClassroomId)
-  const roster = state?.children.filter((c) => c.classroomId === state.activeClassroomId) ?? []
+  const room = state?.classrooms.find((c) => c.id === roomId) ?? state?.classrooms[0]
+  const roster = state?.children.filter((c) => c.classroomId === room?.id) ?? []
   const mode = screen.name === 'choose' ? screen.mode : 'in'
 
   return (
@@ -70,7 +72,7 @@ export default function KioskPage() {
       <header className="flex flex-wrap items-center justify-between gap-3 bg-brand-deep px-6 py-4 text-white">
         <Brand inverted />
         <h1 className="text-base font-bold text-white/85">Attendance Kiosk</h1>
-        <Link href="/" className="inline-flex min-h-11 items-center text-sm font-semibold text-white/85 underline underline-offset-4">
+        <Link href="/" className="inline-flex min-h-16 items-center text-sm font-semibold text-white/85 underline underline-offset-4">
           Exit kiosk
         </Link>
       </header>
@@ -88,6 +90,19 @@ export default function KioskPage() {
             {state.clockOverride && (
               <p className="rounded-full bg-amber px-3 py-1 text-sm font-bold text-foreground">Simulated time</p>
             )}
+            <div role="group" aria-label="Classroom" className="mt-2 flex flex-wrap justify-center gap-3">
+              {state.classrooms.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  aria-pressed={c.id === room?.id}
+                  onClick={() => setRoomId(c.id)}
+                  className="min-h-16 rounded-2xl border border-white/40 px-6 text-lg font-bold transition-colors aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-brand-deep"
+                >
+                  {c.name}
+                </button>
+              ))}
+            </div>
           </section>
           <div className="grid gap-4 p-6 sm:grid-cols-2">
             <Button size="kiosk" onClick={() => setScreen({ name: 'choose', mode: 'in' })}>
@@ -141,8 +156,16 @@ export default function KioskPage() {
         </main>
       )}
 
-      <QrScanDialog open={scanning} mode={mode} onClose={() => setScanning(false)} onScan={setPending} />
+      <QrScanDialog
+        kiosk
+        open={scanning}
+        mode={mode}
+        classroomId={room?.id ?? ''}
+        onClose={() => setScanning(false)}
+        onScan={setPending}
+      />
       <ConfirmAttendanceDialog
+        kiosk
         childId={pending}
         mode={mode}
         onClose={() => setPending(null)}

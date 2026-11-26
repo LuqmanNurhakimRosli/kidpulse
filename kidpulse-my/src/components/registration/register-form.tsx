@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useState, type FormEvent } from 'react'
 import { toast } from 'sonner'
 import { Field, fieldProps } from '@/components/field'
+import { EmptyState } from '@/components/page-header'
 import { SampleDocumentView } from '@/components/registration/sample-document-view'
 import { SimpleSelect } from '@/components/simple-select'
 import { Button } from '@/components/ui/button'
@@ -124,7 +125,12 @@ function DetailsForm({ document, classrooms, replace }: { document: SampleDocume
 }
 
 /** Pick a sample document, watch it being "read", then correct and send the details. */
-export function RegisterForm({ classrooms, replace }: { classrooms: Classroom[]; replace?: Registration }) {
+export function RegisterForm({ classrooms, samples = [], replace }: {
+  classrooms: Classroom[]
+  /** Documents offered for a new registration. */
+  samples?: SampleDocument[]
+  replace?: Registration
+}) {
   const [picked, setPicked] = useState(replace?.documentId ?? '')
   const [step, setStep] = useState<'choose' | 'reading' | 'check'>(replace ? 'check' : 'choose')
   const document = SAMPLE_DOCUMENTS.find((d) => d.id === picked)
@@ -144,12 +150,15 @@ export function RegisterForm({ classrooms, replace }: { classrooms: Classroom[];
       </p>
     )
   }
+  if (samples.length === 0) {
+    return <EmptyState>Every sample document already has a registration. Reset the demo data to start again.</EmptyState>
+  }
   return (
     <fieldset className="space-y-3 rounded-2xl border bg-card p-5 shadow-card">
       <legend className="sr-only">Sample document</legend>
       <p className="font-bold">Choose a sample birth record</p>
       <p className="text-sm text-muted-foreground">Real documents cannot be uploaded in this demo.</p>
-      {SAMPLE_DOCUMENTS.map((d) => (
+      {samples.map((d) => (
         <label key={d.id} className="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border px-4 font-semibold has-checked:border-primary has-checked:bg-brand-soft">
           <input type="radio" name="sample" checked={picked === d.id} onChange={() => setPicked(d.id)} className="size-4 accent-primary" />
           {d.label}

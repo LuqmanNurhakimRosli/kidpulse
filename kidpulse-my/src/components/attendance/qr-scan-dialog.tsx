@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { ChildAvatar } from '@/components/child-avatar'
 import { QrFrame } from '@/components/qr-frame'
+import { Button } from '@/components/ui/button'
 import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle,
 } from '@/components/ui/dialog'
@@ -15,15 +16,19 @@ import type { AttendanceMode } from './confirm-attendance-dialog'
 interface Props {
   open: boolean
   mode: AttendanceMode
+  /** Whose badges to offer. */
+  classroomId: string
+  /** Larger controls for the shared tablet. */
+  kiosk?: boolean
   onClose: () => void
   onScan: (childId: string) => void
 }
 
-function ScanBody({ mode, onClose, onScan }: Omit<Props, 'open'>) {
+function ScanBody({ mode, classroomId, kiosk, onClose, onScan }: Omit<Props, 'open'>) {
   const state = useAppState()
   const [error, setError] = useState<string | null>(null)
   if (!state) return null
-  const roster = state.children.filter((c) => c.classroomId === state.activeClassroomId)
+  const roster = state.children.filter((c) => c.classroomId === classroomId)
 
   const scan = (childId: string) => {
     // Try the action without saving it, so a bad scan is refused before the confirm step.
@@ -66,10 +71,11 @@ function ScanBody({ mode, onClose, onScan }: Omit<Props, 'open'>) {
       <button
         type="button"
         onClick={() => scan('unknown-badge')}
-        className="min-h-11 rounded-lg text-sm font-semibold text-muted-foreground underline underline-offset-4"
+        className={`rounded-lg text-sm font-semibold text-muted-foreground underline underline-offset-4 ${kiosk ? 'min-h-16' : 'min-h-11'}`}
       >
         Scan unknown badge
       </button>
+      {kiosk && <Button variant="outline" size="lg" className="h-16" onClick={onClose}>Cancel</Button>}
     </>
   )
 }
@@ -77,7 +83,7 @@ function ScanBody({ mode, onClose, onScan }: Omit<Props, 'open'>) {
 export function QrScanDialog({ open, ...props }: Props) {
   return (
     <Dialog open={open} onOpenChange={(next) => { if (!next) props.onClose() }}>
-      <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-md">
+      <DialogContent showCloseButton={!props.kiosk} className="max-h-[92dvh] overflow-y-auto sm:max-w-md">
         <ScanBody key={props.mode} {...props} />
       </DialogContent>
     </Dialog>

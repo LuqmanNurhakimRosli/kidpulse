@@ -46,6 +46,13 @@ export const REGISTRATION_LABELS: Record<RegistrationStatus, string> = {
   correction_requested: 'Correction requested',
 }
 
+const hasOpenRegistration = (state: AppState, mykid: string, replaceId?: string) =>
+  state.registrations.some((r) => r.id !== replaceId && r.status !== 'rejected' && r.details.mykid === mykid)
+
+/** Sample documents the parent can still register: the others already have a registration. */
+export const availableSamples = (state: AppState) =>
+  SAMPLE_DOCUMENTS.filter((d) => !hasOpenRegistration(state, d.printed.mykid))
+
 /** Hides everything but the last four digits of an identity number. */
 export const maskId = (id: string) => `••••••-••-${id.slice(-4)}`
 
@@ -72,8 +79,7 @@ function mykidError(state: AppState, mykid: string, replaceId?: string) {
   const match = mykid.match(/^\d{6}-(\d{2})-\d{4}$/)
   if (!match) return 'Use the form 000000-00-0000'
   if (match[1] !== '00') return 'Demo numbers have 00 in the middle. Never enter a real number.'
-  const taken = state.registrations.some((r) => r.id !== replaceId && r.status !== 'rejected' && r.details.mykid === mykid)
-  return taken ? 'This child already has a registration' : undefined
+  return hasOpenRegistration(state, mykid, replaceId) ? 'This child already has a registration' : undefined
 }
 
 /** Saves a new registration, or resubmits one that was sent back for correction. */
