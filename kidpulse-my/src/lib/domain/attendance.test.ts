@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  attendanceErrorMessage, checkIn, checkOut, countByStatus, getHistory, getStatus, markAbsent, restoreRecord,
+  attendanceErrorMessage, checkIn, checkOut, countByStatus, getHistory, getStatus, markAbsent, restoreRecord, undoAttendance,
   type AttendanceResult,
 } from './attendance'
 import { makeState } from './test-fixtures'
@@ -55,6 +55,12 @@ describe('attendance', () => {
     const t = must(checkIn(y.state, 'c02', at(8, 0)))
     expect(countByStatus(t.state, ['c01', 'c02'], day)).toEqual({ checked_in: 1, scheduled: 1, checked_out: 0, absent: 0 })
     expect(getHistory(t.state, 'c02').map((r) => r.date)).toEqual([day, '2026-11-25'])
+  })
+  it('undoes only while the record is unchanged', () => {
+    const a = must(checkIn(makeState(), 'c02', at(8, 0)))
+    expect(getStatus(undoAttendance(a.state, a), 'c02', day)).toBe('scheduled')
+    const b = must(checkOut(a.state, 'c02', at(17, 0)))
+    expect(undoAttendance(b.state, a)).toBe(b.state)
   })
   it('rejects an unknown child', () => expect(errorOf(checkIn(makeState(), 'nope', at(8, 0)))).toBe('unknown_child'))
   it('words errors for people', () => {

@@ -22,3 +22,16 @@ export function formatTime(d: Date): string {
 export function formatRM(sen: number): string {
   return `RM ${(sen / 100).toFixed(2)}`
 }
+
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+export function greeting(d: Date): string {
+  const hours = d.getHours()
+  if (hours < 12) return 'Good morning'
+  return hours < 19 ? 'Good afternoon' : 'Good evening'
+}
+
+export function formatLongDate(d: Date): string {
+  return `${WEEKDAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`
+}

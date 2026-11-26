@@ -31,7 +31,17 @@ export function restoreRecord(
   return { ...state, attendance: previous ? [...others, previous] : others }
 }
 
-const emptyRecord = (childId: string, date: string): AttendanceRecord => ({
+/** Reverses one action, unless the record has changed again since (another tab, the kiosk). */
+export function undoAttendance(
+  state: AppState, change: { record: AttendanceRecord; previous: AttendanceRecord | undefined },
+): AppState {
+  const { childId, date } = change.record
+  const current = getRecord(state, childId, date)
+  if (JSON.stringify(current) !== JSON.stringify(change.record)) return state
+  return restoreRecord(state, childId, date, change.previous)
+}
+
+const emptyRecord =(childId: string, date: string): AttendanceRecord => ({
   childId, date, checkInAt: null, checkOutAt: null, absent: false, overtimeMinutes: 0, overtimeFeeSen: 0,
 })
 

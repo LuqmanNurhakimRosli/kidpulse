@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatRM, formatTime, resolveNow, toDateKey } from './time'
+import { formatLongDate, formatRM, formatTime, greeting, resolveNow, toDateKey } from './time'
 
 const at = (h: number, m: number, s = 0) => new Date(2026, 10, 26, h, m, s)
 
@@ -13,4 +13,11 @@ describe('time', () => {
     expect(formatRM(0)).toBe('RM 0.00')
     expect(formatRM(1000)).toBe('RM 10.00')
   })
+})
+
+describe('greetings and dates', () => {
+  it.each([[0, 'Good morning'], [11, 'Good morning'], [12, 'Good afternoon'], [18, 'Good afternoon'], [19, 'Good evening']])(
+    'greets at %i:00', (h, text) => expect(greeting(new Date(2026, 10, 26, h, 0))).toBe(text))
+  it('writes the date in words', () =>
+    expect(formatLongDate(new Date(2026, 10, 26, 9, 0))).toBe('Thursday, 26 November 2026'))
 })
