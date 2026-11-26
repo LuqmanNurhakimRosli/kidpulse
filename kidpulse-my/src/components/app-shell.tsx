@@ -58,7 +58,7 @@ export function AppShell({ role, children }: { role: PortalRole; children: React
   return (
     <div className="flex min-h-dvh flex-col">
       <DemoBar />
-      <header className="border-b bg-card">
+      <header className="border-b bg-card print:hidden">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3">
           <Link href="/" aria-label="KidPulse MY home"><Brand /></Link>
           <nav aria-label="Switch role" className="flex w-full gap-1 rounded-xl bg-muted p-1 sm:w-auto">
@@ -79,7 +79,7 @@ export function AppShell({ role, children }: { role: PortalRole; children: React
       <div className="mx-auto flex w-full max-w-[1440px] flex-1">
         <nav
           aria-label="Portal"
-          className="fixed inset-x-0 bottom-0 z-40 flex overflow-x-auto border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:static lg:w-60 lg:shrink-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:border-t-0 lg:border-r lg:bg-transparent lg:p-4"
+          className="fixed inset-x-0 bottom-0 z-40 flex overflow-x-auto border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:static lg:w-60 lg:shrink-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:border-t-0 lg:border-r lg:bg-transparent lg:p-4 print:hidden"
         >
           {nav.map(({ href, label, icon: Icon }) => (
             <Link

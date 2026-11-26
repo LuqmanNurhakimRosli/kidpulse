@@ -20,7 +20,7 @@ export function DemoBar() {
   const [confirming, setConfirming] = useState(false)
 
   return (
-    <div role="region" aria-label="Demo mode" className="bg-brand-deep text-white">
+    <div role="region" aria-label="Demo mode" className="bg-brand-deep text-white print:hidden">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2">
         <p className="mr-auto text-xs font-medium sm:text-sm">
           <strong className="font-bold">Demo mode.</strong> Fictional data, saved in this browser only.
