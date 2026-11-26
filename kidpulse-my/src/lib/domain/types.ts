@@ -89,6 +89,7 @@ export interface Registration {
   allergies: string
   fromDemoParent: boolean
   reviewNote: string
+  reviewedAt: string | null
   childId: string | null
 }
 

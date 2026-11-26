@@ -109,7 +109,7 @@ function monthlyFees(now: Date): Invoice[] {
 
 function sampleRegistrations(now: Date): Registration[] {
   const base = {
-    status: 'pending' as const, classroomId: 'sunflowers', fromDemoParent: false, reviewNote: '', childId: null,
+    status: 'pending' as const, classroomId: 'sunflowers', fromDemoParent: false, reviewNote: '', reviewedAt: null, childId: null,
   }
   return [
     {
