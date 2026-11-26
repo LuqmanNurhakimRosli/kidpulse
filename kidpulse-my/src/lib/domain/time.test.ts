@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatLongDate, formatRM, formatTime, greeting, resolveNow, toDateKey } from './time'
+import { formatLongDate, formatRM, formatShortDate, formatTime, fromDateKey, greeting, resolveNow, toDateKey } from './time'
 
 const at = (h: number, m: number, s = 0) => new Date(2026, 10, 26, h, m, s)
 
@@ -20,4 +20,13 @@ describe('greetings and dates', () => {
     'greets at %i:00', (h, text) => expect(greeting(new Date(2026, 10, 26, h, 0))).toBe(text))
   it('writes the date in words', () =>
     expect(formatLongDate(new Date(2026, 10, 26, 9, 0))).toBe('Thursday, 26 November 2026'))
+})
+
+describe('large amounts', () => {
+  it('groups thousands', () => expect(formatRM(181500)).toBe('RM 1,815.00'))
+})
+
+describe('short dates', () => {
+  it('writes day and short month', () => expect(formatShortDate(new Date(2026, 8, 3))).toBe('3 Sep'))
+  it('reads a date key as a local date', () => expect(toDateKey(fromDateKey('2026-11-26'))).toBe('2026-11-26'))
 })

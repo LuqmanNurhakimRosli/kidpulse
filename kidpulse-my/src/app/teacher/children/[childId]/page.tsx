@@ -12,7 +12,7 @@ import { StatusBadge } from '@/components/status-badge'
 import { useAppState } from '@/hooks/use-app-state'
 import { useNow } from '@/hooks/use-now'
 import { getHistory, getStatus } from '@/lib/domain/attendance'
-import { formatLongDate, toDateKey } from '@/lib/domain/time'
+import { formatLongDate, fromDateKey, toDateKey } from '@/lib/domain/time'
 
 const back = (
   <Link href="/teacher/children" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary">
@@ -88,7 +88,7 @@ export default function ChildProfilePage() {
             firstColumn="Date"
             rows={history.map((record) => ({
               key: record.date,
-              label: formatLongDate(new Date(`${record.date}T00:00:00`)),
+              label: formatLongDate(fromDateKey(record.date)),
               status: getStatus(state, child.id, record.date),
               record,
               past: record.date < today,

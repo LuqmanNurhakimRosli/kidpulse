@@ -19,8 +19,10 @@ export function formatTime(d: Date): string {
   return `${hours % 12 || 12}:${pad(d.getMinutes())} ${hours < 12 ? 'AM' : 'PM'}`
 }
 
+const ringgit = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
 export function formatRM(sen: number): string {
-  return `RM ${(sen / 100).toFixed(2)}`
+  return `RM ${ringgit.format(sen / 100)}`
 }
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
@@ -39,3 +41,10 @@ export function formatMonth(d: Date): string {
 export function formatLongDate(d: Date): string {
   return `${WEEKDAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`
 }
+
+export function formatShortDate(d: Date): string {
+  return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`
+}
+
+/** `YYYY-MM-DD` as a local date (a bare date string would be read as UTC). */
+export const fromDateKey = (key: string) => new Date(`${key}T00:00:00`)
