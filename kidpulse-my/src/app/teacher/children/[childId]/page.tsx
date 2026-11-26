@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { AttendanceTable } from '@/components/attendance/attendance-table'
 import { ChildAvatar } from '@/components/child-avatar'
+import { IncidentList } from '@/components/incident-list'
 import { EmptyState, PageHeader } from '@/components/page-header'
 import { PageLoading } from '@/components/page-loading'
 import { StatusBadge } from '@/components/status-badge'
@@ -72,6 +73,11 @@ export default function ChildProfilePage() {
           </a>
         </section>
       </div>
+
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold">Incidents</h2>
+        <IncidentList incidents={state.incidents.filter((i) => i.childId === child.id)} childList={state.children} />
+      </section>
 
       <section className="space-y-3">
         <h2 className="text-xl font-bold">Attendance history</h2>
